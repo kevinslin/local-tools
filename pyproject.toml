@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "podx"
+version = "0.1.0"
+description = "Podcast transcript extractor and generator"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {file = "LICENSE"}
+authors = [
+    {name = "podx contributors"}
+]
+dependencies = [
+    "httpx>=0.25.0",
+    "tenacity>=8.2.0",
+    "tldextract>=5.0.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "readability-lxml>=0.8.0",
+    "trafilatura>=1.6.0",
+    "feedparser>=6.0.0",
+    "ffmpeg-python>=0.2.0",
+    "yt-dlp>=2023.11.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "openai>=1.3.0",
+    "charset-normalizer>=3.3.0",
+    "urllib3>=2.0.0",
+]
+
+[project.scripts]
+podx = "podx.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/yourusername/podx"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["podx*"]
